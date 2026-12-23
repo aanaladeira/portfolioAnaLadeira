@@ -323,6 +323,22 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
   .nav-links a { font-size: 0.78rem; }
   body.nav-menu-aberto { overflow: hidden; }
 }
+
+/* ── CRIAÇÃO: 3 vídeos lado a lado, texto maior ── */
+.criacao-lista { gap: 3.5rem; background: transparent; }
+.criacao-item, .criacao-item:nth-child(2) { display: flex; flex-direction: column; grid-template-columns: none; background: transparent; }
+.criacao-texto, .criacao-item:nth-child(2) .criacao-texto { order: 1; grid-column: auto; grid-row: auto; max-width: 860px; padding: 0 0 1.4rem; gap: 0.7rem; }
+.criacao-tipo { font-size: 0.78rem; }
+.criacao-texto h3 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+.criacao-texto p { font-size: 1.05rem; line-height: 1.7; }
+.criacao-link { font-size: 0.85rem; }
+.criacao-thumb, .criacao-item:nth-child(2) .criacao-thumb { order: 2; grid-column: auto; grid-row: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; padding: 0.75rem; min-height: 0; background: var(--verde-escuro); }
+.criacao-thumb video { width: 100%; height: auto; max-height: none; aspect-ratio: 1 / 1; object-fit: contain; background: #1e2a1e; }
+@media (max-width: 760px) {
+  .criacao-thumb, .criacao-item:nth-child(2) .criacao-thumb { grid-template-columns: 1fr; padding: 0.5rem; }
+  .criacao-thumb video { aspect-ratio: 4 / 3; }
+}
+.nav-links a.nav-externo { color: var(--dourado); }
 </style>
 </head>
 <body id="top">
@@ -343,6 +359,7 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
     <li><a href="#socialmedia">Social Media</a></li>
     <li><a href="#design">Design</a></li>
     <li><a href="#contato">Contato</a></li>
+    <li><a href="https://analadeira.lovable.app" target="_blank" rel="noopener noreferrer" class="nav-externo">Makeup ↗</a></li>
   </ul>
 </nav>
 
@@ -1286,99 +1303,31 @@ document.querySelectorAll('#design .design-media').forEach(media => {
   renderImage();
 });
 
-/* ── CRIAÇÃO DE CONTEÚDO — vídeos com reprodução automática ──
-   Os navegadores só permitem autoplay SEM som, então os vídeos começam mudos.
-   O botão de som liga o áudio de todos. Toca só quando visível e passa ao próximo no fim. */
-let videosMudos = true;
-const botoesSom = [];
-
-document.querySelectorAll('#criacao .criacao-thumb').forEach(thumb => {
-  const videos = [...thumb.querySelectorAll('video')];
-  if (!videos.length) return;
-
-  const carousel = document.createElement('div');
-  carousel.className = 'video-carousel';
-  const slides = videos.map((video, index) => {
-    video.classList.add('video-slide');
-    video.controls = true;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline', '');
-    video.preload = index === 0 ? 'auto' : 'metadata';
-    video.tabIndex = index === 0 ? 0 : -1;
-    if (index === 0) video.classList.add('ativo');
-    carousel.append(video);
-    return video;
-  });
-  thumb.replaceChildren(carousel);
-
-  const navigation = document.createElement('div');
-  navigation.className = 'video-carousel-nav';
-  navigation.innerHTML = '<button type="button" class="video-prev" aria-label="Vídeo anterior">‹</button><span class="video-carousel-count">1 / 1</span><button type="button" class="video-sound" aria-label="Ligar som" title="Ligar som">🔇</button><button type="button" class="video-next" aria-label="Próximo vídeo">›</button>';
-  thumb.append(navigation);
-  const somBtn = navigation.querySelector('.video-sound');
-  botoesSom.push(somBtn);
-
-  let currentVideo = 0;
-  let visivel = false;
+/* ── CRIAÇÃO DE CONTEÚDO — 3 vídeos por linha, tocam sozinhos (sem som) quando visíveis ──
+   Os navegadores só permitem autoplay mudo. Para ouvir, use o controle de volume do próprio vídeo. */
+document.querySelectorAll('#criacao video').forEach(video => {
+  video.controls = true;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.preload = 'metadata';
   let pausadoPelaPessoa = false;
-
-  function tocar() {
-    if (reduzirMovimento || !visivel || pausadoPelaPessoa || document.hidden) return;
-    const p = slides[currentVideo].play();
-    if (p && p.catch) p.catch(() => {});
-  }
-
-  function showVideo(index, auto) {
-    slides[currentVideo].pause();
-    slides[currentVideo].classList.remove('ativo');
-    slides[currentVideo].tabIndex = -1;
-    currentVideo = (index + slides.length) % slides.length;
-    const video = slides[currentVideo];
-    video.classList.add('ativo');
-    video.tabIndex = 0;
-    video.currentTime = 0;
-    navigation.querySelector('.video-carousel-count').textContent = `${currentVideo + 1} / ${slides.length}`;
-    if (auto) pausadoPelaPessoa = false;
-    tocar();
-  }
-
-  navigation.querySelector('.video-prev').addEventListener('click', () => showVideo(currentVideo - 1, true));
-  navigation.querySelector('.video-next').addEventListener('click', () => showVideo(currentVideo + 1, true));
-  somBtn.addEventListener('click', () => {
-    videosMudos = !videosMudos;
-    document.querySelectorAll('#criacao video').forEach(v => { v.muted = videosMudos; });
-    botoesSom.forEach(b => {
-      b.textContent = videosMudos ? '🔇' : '🔊';
-      b.setAttribute('aria-label', videosMudos ? 'Ligar som' : 'Desligar som');
-      b.title = videosMudos ? 'Ligar som' : 'Desligar som';
-    });
-  });
-
-  slides.forEach(video => {
-    video.addEventListener('ended', () => showVideo(currentVideo + 1, true));
-    // se a pessoa pausar de propósito, não forçamos a volta
-    video.addEventListener('pause', () => {
-      if (!video.ended && visivel && video.classList.contains('ativo')) pausadoPelaPessoa = true;
-    });
-    video.addEventListener('play', () => { pausadoPelaPessoa = false; });
-  });
-
+  video.addEventListener('pause', () => { if (!document.hidden && video.dataset.visivel === '1') pausadoPelaPessoa = true; });
+  video.addEventListener('play', () => { pausadoPelaPessoa = false; });
   new IntersectionObserver(entries => {
-    visivel = entries[0].isIntersecting;
-    const atual = slides[currentVideo];
-    if (visivel) {
-      tocar();
-    } else {
-      atual.pause();
+    const visivel = entries[0].isIntersecting;
+    video.dataset.visivel = visivel ? '1' : '0';
+    if (visivel && !pausadoPelaPessoa && !reduzirMovimento) {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    } else if (!visivel) {
+      video.pause();
       pausadoPelaPessoa = false;
     }
-  }, { threshold: 0.5 }).observe(thumb);
-
-  navigation.querySelector('.video-carousel-count').textContent = `1 / ${slides.length}`;
+  }, { threshold: 0.5 }).observe(video);
 });
-
 </script>
 </body>
 </html>
