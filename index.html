@@ -339,6 +339,9 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
   .criacao-thumb video { aspect-ratio: 4 / 3; }
 }
 .nav-links a.nav-externo { color: var(--dourado); }
+.lang-toggle { display: inline-flex; align-items: center; gap: 0; border: 1px solid rgba(53,64,50,0.3); border-radius: 999px; overflow: hidden; list-style: none; }
+.lang-btn { border: 0; background: transparent; color: var(--verde-escuro); font: inherit; font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.3rem 0.65rem; cursor: pointer; }
+.lang-btn.ativo { background: var(--verde-escuro); color: #f7f5f2; }
 </style>
 </head>
 <body id="top">
@@ -360,6 +363,7 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
     <li><a href="#design">Design</a></li>
     <li><a href="#contato">Contato</a></li>
     <li><a href="https://analadeira.lovable.app" target="_blank" rel="noopener noreferrer" class="nav-externo">Makeup ↗</a></li>
+    <li class="lang-toggle" role="group" aria-label="Idioma / Language"><button type="button" class="lang-btn ativo" data-lang="pt" aria-pressed="true">PT</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button></li>
   </ul>
 </nav>
 
@@ -1328,6 +1332,256 @@ document.querySelectorAll('#criacao video').forEach(video => {
     }
   }, { threshold: 0.5 }).observe(video);
 });
+
+/* ── IDIOMA: PT / EN ──
+   Troca os textos do site sem recarregar. O português fica guardado e volta ao clicar em PT.
+   Para ajustar uma frase em inglês, edite o objeto traducaoEN abaixo (chave = texto em português). */
+const traducaoEN = {
+ "Projetos": "Projects",
+ "Trajetória": "Timeline",
+ "Fotografia": "Photography",
+ "Criação": "Content",
+ "Social Media": "Social Media",
+ "Design": "Design",
+ "Contato": "Contact",
+ "Portfólio · Comunicação e Publicidade · ESPM Rio": "Portfolio · Communication & Advertising · ESPM Rio",
+ "Planejamento,": "Planning,",
+ "narrativa": "storytelling",
+ "e criação.": "and creation.",
+ "Estudante de Comunicação e Publicidade na ESPM Rio. Construo conexões reais entre pessoas, marcas e histórias — com intenção estratégica e olhar estético.": "Communication and Advertising student at ESPM Rio. I build real connections between people, brands and stories — with strategic intent and an aesthetic eye.",
+ "Ver projetos ▸": "See projects ▸",
+ "Projetos acadêmicos": "Academic projects",
+ "Briefings reais, soluções autorais.": "Real briefs, original solutions.",
+ "Projetos desenvolvidos na ESPM Rio com metodologia de mercado — pesquisa, estratégia, criação e apresentação para profissionais.": "Projects developed at ESPM Rio using industry methodology — research, strategy, creation and presentation to professionals.",
+ "Planejamento · Lançamento musical": "Planning · Music launch",
+ "Projeto Integrado III · Warner Music": "Integrated Project III · Warner Music",
+ "Estratégia de lançamento da cantora Marvvila para a Warner Music: uma novela vertical que culmina em um curta e em um EP.": "Launch strategy for singer Marvvila, for Warner Music: a vertical telenovela that builds up to a short film and an EP.",
+ "★ Finalista — 4 grupos selecionados entre 9": "★ Finalist — 4 groups selected out of 9",
+ "Ver case": "View case",
+ "O projeto": "The project",
+ "No Projeto Integrado III, o desafio veio da Warner Music: pensar o lançamento da cantora Marvvila de um jeito que fosse fiel à sua história e chegasse a um público novo. Nosso grupo partiu de uma pesquisa com o público e com a própria artista para construir o conceito \"A Dona da Quadra\", e da quadra como lugar de origem, encontro e pertencimento.": "In Integrated Project III, the challenge came from Warner Music: to plan the launch of singer Marvvila in a way that stayed true to her story and reached a new audience. Our group started from research with the public and with the artist herself to build the concept \"A Dona da Quadra\", with the quadra — the neighborhood court — as a place of origin, gathering and belonging.",
+ "A ideia": "The idea",
+ "Uma novela vertical, com capítulos às terças e quintas, às 18h, no Instagram da Marvvila, para criar hábito e expectativa": "A vertical telenovela, with chapters on Tuesdays and Thursdays at 6 pm on Marvvila's Instagram, to build habit and anticipation",
+ "Um curta no YouTube e o EP como desfecho da história": "A short film on YouTube and the EP as the story's finale",
+ "Plano em fases, com mídia digital, mídia exterior, rádio, influenciadores e ações de guerrilha, dentro de um orçamento de R$ 250 mil": "A phased plan with digital media, out-of-home, radio, influencers and guerrilla actions, within a R$ 250k budget",
+ "Press kit, peças gráficas, spot de rádio e cronograma de ações": "Press kit, graphic pieces, radio spot and action schedule",
+ "Resultado": "Result",
+ "Finalista do Projeto Integrado III, ESPM Rio: 4 grupos foram selecionados entre 9 e ficamos em 4º lugar. Equipe: Ana Ladeira, Esther Nunes, Laura Seixo, Lucas Berriel, Luiz Arthur Kozlowski e Sarah Veríssimo.": "Finalist of Integrated Project III, ESPM Rio: 4 groups were selected out of 9, and we placed 4th. Team: Ana Ladeira, Esther Nunes, Laura Seixo, Lucas Berriel, Luiz Arthur Kozlowski and Sarah Veríssimo.",
+ "Planejamento · Campanha": "Planning · Campaign",
+ "Projeto Integrado II · 2º período": "Integrated Project II · 2nd term",
+ "Estratégia de posicionamento e campanha integrada de 8 semanas para a Band FM 91.1 no mercado carioca.": "Positioning strategy and an 8-week integrated campaign for Band FM 91.1 in the Rio market.",
+ "★ 2º lugar — Projeto Integrado II · ESPM Rio": "★ 2nd place — Integrated Project II · ESPM Rio",
+ "O problema": "The problem",
+ "A Band FM chegou ao Rio em 2025 como gigante nacional, mas sua audiência real era predominantemente masculina e de classes A/B — o oposto do público-alvo histórico da marca: mulheres de classe C, 30–59 anos.": "Band FM arrived in Rio in 2025 as a national giant, but its real audience was predominantly male and class A/B — the opposite of the brand's historic target: class C women aged 30–59.",
+ "Solução": "Solution",
+ "Conceito: \"A rádio que te leva pra casa\" — 91.1 como endereço afetivo do carioca": "Concept: \"A rádio que te leva pra casa\" (\"The radio that takes you home\") — 91.1 as the carioca's emotional address",
+ "Eixo conceitual: Casa Emocional — Companhia, Memória Musical Adulta, Pertencimento": "Conceptual axis: Emotional Home — Companionship, Adult Musical Memory, Belonging",
+ "Plano em 3 fases: awareness OOH, ativação com co-branding (Jaé), experiência com vans e microinfluenciadores": "3-phase plan: OOH awareness, co-branding activation (Jaé), a vans experience and micro-influencers",
+ "2º lugar no Projeto Integrado do 2º Período, ESPM Rio, jun/2026. Equipe: Clara Foeppel, Laura Seixo, Lucas Berriel, Lucas Guedes e Luiz Arthur Kozlowski.": "2nd place in the 2nd-term Integrated Project, ESPM Rio, Jun/2026. Team: Clara Foeppel, Laura Seixo, Lucas Berriel, Lucas Guedes and Luiz Arthur Kozlowski.",
+ "Confira aqui o case completo": "See the full case",
+ "Estratégia Criativa · Pitch": "Creative Strategy · Pitch",
+ "Hackathon WMcCann × ESPM · 1º período": "WMcCann × ESPM Hackathon · 1st term",
+ "Produtora conceitual para exportar não a paisagem do Rio, mas o olhar carioca. Menção Honrosa nos 90 anos da WMcCann.": "A conceptual production company to export not Rio's landscape, but the carioca perspective. Honorable Mention at WMcCann's 90th anniversary.",
+ "★ Menção Honrosa · pitch para profissionais da WMcCann": "★ Honorable Mention · pitch to WMcCann professionals",
+ "O desafio": "The challenge",
+ "Criar solução escalável para o Rio se posicionar como potência exportadora em segmentos criativos — ideias, produtos e serviços.": "Create a scalable solution for Rio to position itself as an exporting powerhouse in creative segments — ideas, products and services.",
+ "A solução": "The solution",
+ "\"Não vendemos o cenário do Rio. Vendemos o olhar carioca.\" Dois pilares: produção de conteúdo original com identidade carioca + Escola Carioca de Criação.": "\"We don't sell Rio's scenery. We sell the carioca perspective.\" Two pillars: original content production with a carioca identity + Escola Carioca de Criação.",
+ "O quase erro dos 10 minutos finais": "The near-mistake in the final 10 minutes",
+ "Nos 3 minutos finais antes da entrega, decidimos confiar na intuição e voltar à ideia original — descartando uma sugestão que quebrava a lógica do conceito. Foi decisivo para a Menção Honrosa.": "In the final 3 minutes before delivery, we decided to trust our intuition and go back to the original idea — discarding a suggestion that broke the logic of the concept. It was decisive for the Honorable Mention.",
+ "Menção Honrosa — Hackathon WMcCann × ESPM. Três alunas do 1º período, pitch de 3 minutos para profissionais de uma das maiores agências do país. Com Juliana Madeiro e Ana Luiza Soares.": "Honorable Mention — WMcCann × ESPM Hackathon. Three first-term students, a 3-minute pitch to professionals from one of the country's biggest agencies. With Juliana Madeiro and Ana Luiza Soares.",
+ "Redação · Copywriting": "Copywriting",
+ "Dois projetos em períodos consecutivos: Heineken 0.0 (testimonial e ultimate) em Publicidade e Propaganda, e redação avançada em CP3A.": "Two projects in consecutive terms: Heineken 0.0 (testimonial and ultimate) in Advertising, and advanced copywriting in CP3A.",
+ "★ Dois períodos · evolução de linguagem publicitária": "★ Two terms · evolution in advertising language",
+ "Desenvolvimento de duas peças publicitárias para Heineken 0.0: formato testimonial (depoimento real como âncora da mensagem) e ultimate (peça de impacto visual e copy direto). Foco em construir argumento sem alienar quem consome álcool.": "Development of two advertising pieces for Heineken 0.0: testimonial format (a real testimony as the message's anchor) and ultimate (a visually striking piece with direct copy). Focus on building an argument without alienating those who drink alcohol.",
+ "CP3A — Redação Avançada": "CP3A — Advanced Copywriting",
+ "Aprofundamento em técnica de redação publicitária com a Heineken como objeto de estudo. Construção de narrativa de marca com consistência de tom, voz e propósito ao longo de diferentes formatos.": "Deeper work on advertising copywriting technique, with Heineken as the object of study. Building a brand narrative with consistent tone, voice and purpose across different formats.",
+ "Dois projetos que documentam evolução técnica em copywriting e linguagem publicitária ao longo de dois períodos consecutivos na ESPM Rio.": "Two projects that document technical growth in copywriting and advertising language across two consecutive terms at ESPM Rio.",
+ "Gestão de Projeto · Parcerias": "Project Management · Partnerships",
+ "Projeto Autoral · Núcleo Villa Aymoré": "Original Project · Núcleo Villa Aymoré",
+ "Evento cultural de 2 dias idealizado e executado como Coordenadora de Marketing do Núcleo Villa Aymoré — com as primeiras parcerias externas da história do núcleo.": "A 2-day cultural event conceived and run as Marketing Coordinator of Núcleo Villa Aymoré — with the núcleo's first-ever external partnerships.",
+ "★ Monster Energy + Luderia Carioca · +20 participantes": "★ Monster Energy + Luderia Carioca · 20+ participants",
+ "O contexto": "The context",
+ "Maio de 2025, período de provas finais. O Núcleo precisava de uma ação de maior visibilidade — algo que gerasse pertencimento sem orçamento próprio.": "May 2025, final exams period. The Núcleo needed a higher-visibility initiative — something that would create belonging without a budget of its own.",
+ "Decisões": "Decisions",
+ "Parcerias fechadas antes de confirmar programação — estratégia que viabilizou o evento": "Partnerships closed before confirming the program — the strategy that made the event possible",
+ "Dia da Toalha: dinâmica criativa inspirada no universo geek": "Towel Day: a creative activity inspired by the geek universe",
+ "Torneio FIFA 2x2 + Workshop de Board Games com materiais dos parceiros": "2v2 FIFA tournament + Board Games workshop with the partners' materials",
+ "Primeiras parcerias externas do Núcleo Villa Aymoré: Monster Energy (120 latas) e Luderia Carioca (prêmios + acervo de board games). Atividade eleita a mais marcante do semestre pelos alunos.": "First external partnerships of Núcleo Villa Aymoré: Monster Energy (120 cans) and Luderia Carioca (prizes + board game collection). Voted the semester's most memorable activity by students.",
+ "Palcos, entrevistas": "Stages, interviews",
+ "e marcos.": "and milestones.",
+ "Uma linha do tempo de experiências, conquistas e participações que constroem minha trajetória em comunicação e cultura criativa.": "A timeline of experiences, achievements and appearances that shape my path in communication and creative culture.",
+ "Dez/2026": "Dec/2026",
+ "Finalista": "Finalist",
+ "Finalista — Projeto Integrado III · Marvvila × Warner Music": "Finalist — Integrated Project III · Marvvila × Warner Music",
+ "Estratégia de lançamento da cantora Marvvila para a Warner Music, \"A Dona da Quadra\": novela vertical, curta e EP. O grupo foi um dos 4 finalistas entre 9 e ficou em 4º lugar.": "Launch strategy for singer Marvvila for Warner Music, \"A Dona da Quadra\": vertical telenovela, short film and EP. The group was one of 4 finalists out of 9 and placed 4th.",
+ "Jun/2026": "Jun/2026",
+ "Premiação": "Award",
+ "2º lugar — Projeto Integrado II": "2nd place — Integrated Project II",
+ "Campanha integrada de 8 semanas para a Band FM Rio, desenvolvida com briefing, pesquisa, estratégia e criação na ESPM Rio.": "An 8-week integrated campaign for Band FM Rio, developed with brief, research, strategy and creation at ESPM Rio.",
+ "Projeto Integrado II · ESPM Rio": "Integrated Project II · ESPM Rio",
+ "Mai/2026": "May/2026",
+ "Palestrante": "Speaker",
+ "Palestrante no Palco Arts&Crafts com a apresentação \"Joga na Roda: Download Arts&Crafts 2026\" — síntese ao vivo, em dupla com Sunamita Machado, das melhores ideias e conteúdos de dois dias de festival, com participação aberta da plateia.": "Speaker at the Arts&Crafts Stage with the presentation \"Joga na Roda: Download Arts&Crafts 2026\" — a live synthesis, in a duo with Sunamita Machado, of the best ideas and content from two days of festival, with open audience participation.",
+ "Palco Arts&Crafts · 31/mai · 16h30": "Arts&Crafts Stage · May 31 · 4:30 pm",
+ "Mar/2026": "Mar/2026",
+ "Entrevistadora": "Interviewer",
+ "Staff e entrevistadora na Casa 2 do maior festival de publicidade do Rio. Entrevistou profissionais de Artplan, The Pride Content, Kwai, ABOTTS, AB Pesquisas e Optimiza — cobertura de múltiplas frentes do mercado publicitário em um único evento.": "Staff and interviewer at House 2 of Rio's biggest advertising festival. Interviewed professionals from Artplan, The Pride Content, Kwai, ABOTTS, AB Pesquisas and Optimiza — covering multiple fronts of the advertising market in a single event.",
+ "ESPM Rio · 28/mar/2026": "ESPM Rio · Mar 28, 2026",
+ "Reconhecimento": "Recognition",
+ "4º lugar — Ranking de Desempenho": "4th place — Performance Ranking",
+ "Reconhecimento como Estudante Destaque da ESPM Rio pelo desempenho acadêmico no 1º semestre de 2025.": "Recognized as an ESPM Rio Outstanding Student for academic performance in the 1st semester of 2025.",
+ "Estudante Destaque · ESPM Rio": "Outstanding Student · ESPM Rio",
+ "Jan/2026": "Jan/2026",
+ "START ESPM 2026.1 — Fala, Veteranos!": "START ESPM 2026.1 — Fala, Veteranos! (Hey, Upperclassmen!)",
+ "Convidada pelo Prof. Wagner Venturini para falar com os calouros sobre trajetória e primeiros semestres na ESPM Rio. Uma das primeiras oportunidades de oratória em ambiente institucional.": "Invited by Prof. Wagner Venturini to talk with freshmen about my path and first semesters at ESPM Rio. One of my first public speaking opportunities in an institutional setting.",
+ "Convite institucional · Jan/2026": "Institutional invitation · Jan/2026",
+ "2025–2026": "2025–2026",
+ "Convidada": "Guest",
+ "Podcast Primeira Jornada ESPM": "Primeira Jornada ESPM Podcast",
+ "Convidada duas vezes para o podcast oficial da ESPM Rio. Tema: \"Expectativa x realidade: como é a vida na faculdade\" — conversa sobre a transição para o ensino superior e os primeiros semestres de Comunicação e Publicidade.": "Invited twice to ESPM Rio's official podcast. Theme: \"Expectation vs. reality: what college life is like\" — a conversation about the transition to higher education and the first semesters of Communication and Advertising.",
+ "2 episódios · ESPM Rio": "2 episodes · ESPM Rio",
+ "Entrevista — Maria Carregal, WMcCann": "Interview — Maria Carregal, WMcCann",
+ "Primeira entrevista com profissional do mercado, realizada em disciplina do 1º período. Conversa de mais de 30 minutos com a profissional da WMcCann — registrada em vídeo completo.": "First interview with a market professional, done for a 1st-term course. A conversation of over 30 minutes with the WMcCann professional — recorded in full on video.",
+ "1º período · ESPM Rio": "1st term · ESPM Rio",
+ "Nov/2025": "Nov/2025",
+ "Menção Honrosa — Hackathon WMcCann": "Honorable Mention — WMcCann Hackathon",
+ "Cria do Rio, solução desenvolvida no Hackathon WMcCann × ESPM e apresentada em pitch para profissionais da agência.": "Cria do Rio, a solution developed at the WMcCann × ESPM Hackathon and presented in a pitch to agency professionals.",
+ "Mai/2025": "May/2025",
+ "Coordenação": "Coordination",
+ "Idealização e coordenação de evento cultural de dois dias no Núcleo Villa Aymoré, com as primeiras parcerias externas do núcleo.": "Conceiving and coordinating a two-day cultural event at Núcleo Villa Aymoré, with the núcleo's first external partnerships.",
+ "Do laboratório ao olhar publicitário.": "From the lab to the advertising eye.",
+ "Três momentos: fotografia experimental no Lab de Imagem, fotografia publicitária aplicada e ensaios autorais de reposicionamento de marca pessoal.": "Three moments: experimental photography at the Image Lab, applied advertising photography, and original personal-brand repositioning shoots.",
+ "Lab de Imagem · CP1A · ESPM Rio": "Image Lab · CP1A · ESPM Rio",
+ "Processos - Fotografia de Produtos": "Processes — Product Photography",
+ "Desenvolvimento de processos fotográficos para produtos, do aprofundamento técnico à construção de conceito visual.": "Development of photographic processes for products, from technical deepening to building a visual concept.",
+ "Fotografia Publicitária · CP2A": "Advertising Photography · CP2A",
+ "Processos — Fotografia Publicitária": "Processes — Advertising Photography",
+ "Transição da fotografia experimental para a linguagem aplicada ao mercado publicitário.": "The shift from experimental photography to a language applied to the advertising market.",
+ "Trabalho autoral · Ana Ladeira Makeup": "Original work · Ana Ladeira Makeup",
+ "Ensaios de Reposicionamento de Marca Pessoal": "Personal Brand Repositioning Shoots",
+ "Direção estética e produção de ensaios fotográficos para empreendedoras que precisavam alinhar imagem ao posicionamento desejado. Identidade visual como extensão da narrativa.": "Aesthetic direction and production of photo shoots for entrepreneurs who needed to align their image with their desired positioning. Visual identity as an extension of the narrative.",
+ "Criação de conteúdo": "Content creation",
+ "Conteúdo com intenção — do roteiro à entrega.": "Content with intention — from script to delivery.",
+ "Criação, captação e edição de vídeos para marca pessoal e clientes. Do planejamento editorial à câmera.": "Creation, shooting and editing of videos for personal brand and clients. From editorial planning to the camera.",
+ "Marca Pessoal · Instagram": "Personal Brand · Instagram",
+ "Planejamento, roteiro, captação e edição de vídeos para o perfil pessoal. Conteúdo que une posicionamento profissional em comunicação com identidade autoral — sem perder a voz.": "Planning, scripting, shooting and editing of videos for my personal profile. Content that joins professional positioning in communication with an authorial identity — without losing my voice.",
+ "Ver perfil no Instagram ↗": "View Instagram profile ↗",
+ "Captação e Edição · Clientes": "Shooting and Editing · Clients",
+ "Produção para clientes": "Production for clients",
+ "Captação e edição de vídeos para marcas e profissionais. Do briefing à entrega — roteiro, gravação, edição e adaptação para diferentes formatos e plataformas.": "Shooting and editing videos for brands and professionals. From brief to delivery — script, recording, editing and adaptation to different formats and platforms.",
+ "Marca Pessoal · Reposicionamento": "Personal Brand · Repositioning",
+ "Construção de identidade digital": "Building a digital identity",
+ "Estratégia de conteúdo e direção visual para empreendedoras que precisavam encontrar ou fortalecer a própria voz nas redes. Do diagnóstico ao conteúdo publicado.": "Content strategy and visual direction for entrepreneurs who needed to find or strengthen their own voice on social media. From diagnosis to published content.",
+ "Social media": "Social media",
+ "Alcance que": "Reach that",
+ "vira": "becomes",
+ "comunidade": "community",
+ "Gestão estratégica do Instagram @marcioramosir para o Dr. Márcio Ramos — cirurgião-dentista com 40 anos de carreira e criador da Odontologia do Desejo.": "Strategic management of the Instagram @marcioramosir for Dr. Márcio Ramos — a dental surgeon with 40 years of career and creator of \"Odontologia do Desejo\".",
+ "O perfil tinha base expressiva, mas engajamento real baixo e conversão limitada. A estratégia foi simples: antes de mais impulsionamento, nutrir quem já estava lá.": "The profile had a strong base, but low real engagement and limited conversion. The strategy was simple: before boosting more, nurture those who were already there.",
+ "crescimento de alcance em maio/2026": "reach growth in May/2026",
+ "34 mil": "34k",
+ "visualizações no melhor mês": "views in the best month",
+ "views no melhor post · 61 compartilhamentos": "views on the best post · 61 shares",
+ "profissionais de saúde convertidos em curso pago": "health professionals converted into a paid course",
+ "Humanização antes de venda": "Humanization before selling",
+ "Série de vídeos contando a trajetória do Dr. Márcio — de onde veio, como surgiu a Odontologia do Desejo. Identificação antes de argumento comercial.": "A video series telling Dr. Márcio's story — where he came from, how Odontologia do Desejo came about. Identification before sales arguments.",
+ "Autoridade com propósito": "Authority with purpose",
+ "Conteúdos educativos sobre NDLs posicionando o Dr. Márcio como referência de mercado — sem apelo direto à venda, construindo percepção de expertise.": "Educational content about NDLs positioning Dr. Márcio as a market reference — with no direct sales appeal, building a perception of expertise.",
+ "Consistência editorial": "Editorial consistency",
+ "12 posts em 22 dias úteis em março. Presença contínua no feed sinalizando atividade regular para o algoritmo — e para a audiência.": "12 posts in 22 business days in March. Continuous presence in the feed signaling regular activity to the algorithm — and to the audience.",
+ "Design gráfico": "Graphic design",
+ "Projeto de Design Gráfico na ESPM Rio — da reprodução de campanhas reais à criação autoral com as mesmas ferramentas.": "Graphic Design project at ESPM Rio — from reproducing real campaigns to original creation with the same tools.",
+ "Aniversário · Hortifruti": "Anniversary · Hortifruti",
+ "Rede Hortifruti — Design Gráfico, ESPM Rio": "Rede Hortifruti — Graphic Design, ESPM Rio",
+ "A base das aulas foi estudar e reproduzir as campanhas reais da Rede Hortifruti no Photoshop e Illustrator. Reprodução como método de aprendizado — entender as escolhas de quem já sabe antes de criar as próprias.": "The foundation of the classes was studying and reproducing Rede Hortifruti's real campaigns in Photoshop and Illustrator. Reproduction as a learning method — understanding the choices of those who already know before creating our own.",
+ "Quando chegou a etapa de criar 4 campanhas próprias, parecia que a criatividade não ia fluir. No final, com o prof. Léo, não é que funcionou? As campanhas ainda precisam do nosso olhar e do nosso toque — a ferramenta sozinha não substitui isso.": "When it was time to create 4 campaigns of our own, it felt like creativity wouldn't flow. In the end, with Prof. Léo, didn't it work? The campaigns still need our eye and our touch — the tool alone doesn't replace that.",
+ "Sobre mim": "About me",
+ "Comunicação": "Communication",
+ "com": "with",
+ "propósito": "purpose",
+ "Comunicação e Publicidade · ESPM Rio · 2025–2029": "Communication and Advertising · ESPM Rio · 2025–2029",
+ "Nasci e cresci na Baixada Fluminense. Construí minha trajetória conciliando comunicação, marketing e produção de conteúdo — sempre com foco em criar conexões reais entre pessoas, marcas e histórias.": "I was born and raised in the Baixada Fluminense. I built my path combining communication, marketing and content production — always focused on creating real connections between people, brands and stories.",
+ "Atuo como Coordenadora de Marketing no Núcleo Villa Aymoré da ESPM Rio, com foco em e-mail marketing, comunicação institucional e HubSpot. Tenho especial interesse em planejamento estratégico e redação publicitária.": "I work as Marketing Coordinator at Núcleo Villa Aymoré, ESPM Rio, focusing on email marketing, institutional communication and HubSpot. I have a special interest in strategic planning and advertising copywriting.",
+ "Acredito que estratégia e narrativa não são campos separados. A melhor comunicação é aquela que sabe exatamente o que quer dizer — e encontra a forma mais honesta de dizer.": "I believe strategy and narrative are not separate fields. The best communication knows exactly what it wants to say — and finds the most honest way to say it.",
+ "Planejamento estratégico": "Strategic planning",
+ "Redação publicitária": "Advertising copywriting",
+ "Conteúdo digital": "Digital content",
+ "E-mail marketing": "Email marketing",
+ "Captação de vídeo": "Video shooting",
+ "Disponível para": "Available for",
+ "oportunidades": "internship",
+ "de estágio.": "opportunities.",
+ "E-mail": "Email",
+ "Currículo": "Résumé",
+ "Baixar currículo ↓": "Download résumé ↓",
+ "Localização": "Location",
+ "Comunicação e Publicidade · ESPM Rio": "Communication and Advertising · ESPM Rio"
+};
+const traducaoAriaEN = {
+ "Voltar para o topo": "Back to top",
+ "Abrir menu": "Open menu",
+ "Artes do projeto": "Project artwork",
+ "Controles do carrossel": "Carousel controls",
+ "Ver casos anteriores": "View previous cases",
+ "Ver próximos casos": "View next cases",
+ "Fechar case": "Close case",
+ "Visualizador de fotografia": "Photo viewer",
+ "Fechar visualizador": "Close viewer",
+ "Imagem anterior": "Previous image",
+ "Próxima imagem": "Next image"
+};
+const normalizarTexto = t => t.replace(/\s+/g, ' ').trim();
+
+function aplicarIdioma(lang) {
+  const ingles = lang === 'en';
+  document.documentElement.lang = ingles ? 'en' : 'pt-BR';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const pai = node.parentElement;
+    if (!pai || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(pai.tagName)) continue;
+    if (node._pt === undefined) {
+      const chave = normalizarTexto(node.nodeValue);
+      if (!chave || !(chave in traducaoEN)) continue;
+      node._pt = node.nodeValue;
+      node._chave = chave;
+    }
+    if (ingles) {
+      const inicio = node._pt.match(/^\s*/)[0];
+      const fim = node._pt.match(/\s*$/)[0];
+      node.nodeValue = inicio + traducaoEN[node._chave] + fim;
+    } else {
+      node.nodeValue = node._pt;
+    }
+  }
+  document.querySelectorAll('[aria-label]').forEach(el => {
+    if (el.dataset.ariaPt === undefined) {
+      const atual = el.getAttribute('aria-label');
+      if (!(atual in traducaoAriaEN)) return;
+      el.dataset.ariaPt = atual;
+    }
+    el.setAttribute('aria-label', ingles ? traducaoAriaEN[el.dataset.ariaPt] : el.dataset.ariaPt);
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const ativo = btn.dataset.lang === lang;
+    btn.classList.toggle('ativo', ativo);
+    btn.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+  });
+  try { localStorage.setItem('idiomaPortfolio', lang); } catch (e) {}
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => aplicarIdioma(btn.dataset.lang));
+});
+(function () {
+  let inicial = 'pt';
+  try {
+    const url = new URLSearchParams(location.search).get('lang');
+    inicial = url === 'en' || url === 'pt' ? url : (localStorage.getItem('idiomaPortfolio') || 'pt');
+  } catch (e) {}
+  if (inicial === 'en') aplicarIdioma('en');
+})();
 </script>
 </body>
 </html>
