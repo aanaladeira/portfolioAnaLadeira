@@ -342,6 +342,35 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
 .lang-toggle { display: inline-flex; align-items: center; gap: 0; border: 1px solid rgba(53,64,50,0.3); border-radius: 999px; overflow: hidden; list-style: none; }
 .lang-btn { border: 0; background: transparent; color: var(--verde-escuro); font: inherit; font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.3rem 0.65rem; cursor: pointer; }
 .lang-btn.ativo { background: var(--verde-escuro); color: #f7f5f2; }
+
+/* ── FAIXAS DE FOTOS: rolagem contínua, cada galeria com destaque ── */
+.foto-grid { display: flex; flex-direction: column; gap: 4rem; background: transparent; }
+.foto-item, .foto-item.destaque { grid-column: auto; background: transparent; overflow: visible; }
+.foto-legenda { padding: 0 0 1.4rem; max-width: 860px; }
+.foto-legenda .fl-materia { font-size: 0.78rem; }
+.foto-legenda h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 0.5rem; }
+.foto-legenda p { font-size: 1.02rem; line-height: 1.7; }
+.foto-item.autoral .foto-legenda h3 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+.foto-item .foto-legenda { order: 1; }
+.foto-item { display: flex; flex-direction: column; }
+.foto-faixa { order: 2; }
+.faixa { position: relative; overflow: hidden; background: #e9e6e0; padding: 14px 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+.faixa-trilho { display: flex; width: max-content; animation: faixaMover var(--faixa-dur, 60s) linear infinite; will-change: transform; }
+.faixa:hover .faixa-trilho, .faixa:focus-within .faixa-trilho, body.modal-aberta .faixa-trilho { animation-play-state: paused; }
+@keyframes faixaMover { to { transform: translateX(-50%); } }
+.faixa-foto { flex: none; height: var(--faixa-h, 340px); margin-right: 12px; padding: 0; border: 0; background: #d8d5d0; cursor: zoom-in; overflow: hidden; }
+.faixa-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.faixa-foto:hover img { transform: scale(1.04); }
+.faixa-foto:focus-visible { outline: 2px solid var(--dourado); outline-offset: -2px; }
+.design-grid { display: flex; flex-direction: column; gap: 4rem; background: transparent; }
+.design-peca { background: transparent; overflow: visible; display: flex; flex-direction: column; }
+.design-peca .design-peca-leg { order: 1; padding: 0 0 1.1rem; }
+.design-peca .design-peca-leg span { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.4vw, 2.1rem); text-transform: none; letter-spacing: -0.01em; color: var(--verde-escuro); }
+.design-peca .design-media { order: 2; background: #e9e6e0; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .faixa { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .faixa-trilho { animation: none; }
+}
 </style>
 </head>
 <body id="top">
@@ -1178,63 +1207,6 @@ function autoAvancar(container, avancar) {
   document.addEventListener('visibilitychange', atualizar);
 }
 
-document.querySelectorAll('#fotografia .foto-item').forEach(item => {
-  const image = item.querySelector('.foto-img');
-  const placeholder = item.querySelector('.foto-placeholder');
-  const materia = item.querySelector('.fl-materia');
-  if (!materia || (!image && !placeholder)) return;
-  materia.removeAttribute('role');
-  materia.removeAttribute('tabindex');
-  materia.removeAttribute('aria-expanded');
-  materia.removeAttribute('aria-controls');
-
-  const sources = materia.dataset.images ? materia.dataset.images.split('|').filter(Boolean) : image ? [image.src] : [];
-
-  const media = document.createElement('div');
-  media.className = 'foto-media';
-  (image || placeholder).before(media);
-  media.append(image || placeholder);
-  if (sources.length < 2) return;
-
-  const previous = document.createElement('button');
-  previous.className = 'foto-carousel-btn prev';
-  previous.type = 'button';
-  previous.setAttribute('aria-label', 'Imagem anterior');
-  previous.textContent = '‹';
-  const next = previous.cloneNode(true);
-  next.className = 'foto-carousel-btn next';
-  next.setAttribute('aria-label', 'Próxima imagem');
-  next.textContent = '›';
-  const counter = document.createElement('span');
-  counter.className = 'foto-carousel-counter';
-  media.append(previous, next, counter);
-
-  let currentImage = 0;
-  const renderImage = () => {
-    image.classList.add('carregando');
-    image.src = sources[currentImage];
-    image.alt = `${materia.textContent.trim()} — imagem ${currentImage + 1}`;
-    counter.textContent = `${currentImage + 1} / ${sources.length}`;
-  };
-
-  image.addEventListener('load', () => image.classList.remove('carregando'));
-  image.addEventListener('error', () => {
-    image.onerror = null;
-    image.src = 'images/hero.png';
-  });
-  previous.addEventListener('click', () => {
-    currentImage = (currentImage - 1 + sources.length) % sources.length;
-    renderImage();
-  });
-  next.addEventListener('click', () => {
-    currentImage = (currentImage + 1) % sources.length;
-    renderImage();
-  });
-  image.addEventListener('click', () => openFotoModal(sources, currentImage));
-  renderImage();
-  autoAvancar(media, () => next.click());
-});
-
 /* ── DESIGN GRÁFICO — carrosséis Hortifruti / Hortiflix ── */
 // Liste aqui os arquivos de cada pasta (os caminhos precisam bater exatamente
 // com os nomes dos arquivos dentro de images/Hortifruti/ e images/Hortiflix/).
@@ -1256,56 +1228,74 @@ const designGalerias = {
   ]
 };
 
-document.querySelectorAll('#design .design-media').forEach(media => {
-  const key = media.dataset.imagesKey;
-  const sources = designGalerias[key] || [];
-  if (!sources.length) return;
 
-  const image = document.createElement('img');
-  image.className = 'design-img';
-  media.appendChild(image);
+/* ── FAIXAS DE FOTOS (Fotografia e Design) ──
+   Cada galeria é uma faixa que corre sozinha, em loop contínuo. Para ao passar o mouse
+   ou quando um visualizador está aberto. Clicar em qualquer foto abre em tela cheia. */
+const razoesImagem = {"images/FotografiaPublicitaria/Cópia de Processos Individuais - Lab de FotografiaAna Ladeira (1).png": 0.6667, "images/FotografiaPublicitaria/Cópia de Processos Individuais - Lab de FotografiaAna Ladeira.png": 0.563, "images/FotografiaPublicitaria/Módulo 1 - Ana Ladeira (1).png": 0.6662, "images/FotografiaPublicitaria/Módulo 1 - Ana Ladeira (2).png": 0.6662, "images/FotografiaPublicitaria/Módulo 1 - Ana Ladeira.png": 0.6662, "images/FotografiaPublicitaria/Módulo 3 em grupo (1).png": 0.6678, "images/FotografiaPublicitaria/Módulo 3 em grupo.png": 1.4988, "images/FotografiaPublicitaria/Processos Individuais - Fotografia PublicitáriaAna Ladeira (1).png": 0.6663, "images/FotografiaPublicitaria/Processos Individuais - Fotografia PublicitáriaAna Ladeira (2).png": 0.6663, "images/FotografiaPublicitaria/Processos Individuais - Fotografia PublicitáriaAna Ladeira (3).png": 1.5, "images/FotografiaPublicitaria/Processos Individuais - Fotografia PublicitáriaAna Ladeira.png": 0.625, "images/FotografiadeProdutos/Trabalho Coletivo de Fotografia - Grupo 2 (1).png": 0.667, "images/FotografiadeProdutos/Trabalho Coletivo de Fotografia - Grupo 2 (2).png": 0.6667, "images/FotografiadeProdutos/Trabalho Coletivo de Fotografia - Grupo 2 (3).png": 0.667, "images/FotografiadeProdutos/Trabalho Coletivo de Fotografia - Grupo 2 (5).png": 1.7048, "images/FotografiadeProdutos/Trabalho Coletivo de Fotografia - Grupo 2.png": 1.0, "images/Hortflix/1.png": 0.7166, "images/Hortflix/2.png": 0.7256, "images/Hortflix/3.png": 0.7256, "images/Hortifruti/0.png": 0.8, "images/Hortifruti/1.png": 0.8, "images/Hortifruti/2.png": 0.8, "images/Hortifruti/3.png": 0.8, "images/Hortifruti/4.png": 0.8, "images/Hortifruti/5.png": 0.8, "images/Hortifruti/6.png": 0.8, "images/Hortifruti/7.png": 0.8, "images/MarcaPessoal/2-IMG_3303_jpg.jpg": 0.5625, "images/MarcaPessoal/21-IMG_3378_jpg.jpg": 0.5625, "images/MarcaPessoal/24-IMG_3367_jpg.jpg": 0.5625, "images/MarcaPessoal/31-IMG_3352_jpg.jpg": 0.5625, "images/MarcaPessoal/36-IMG_3333_jpg.jpg": 0.5626, "images/MarcaPessoal/42-IMG_3299_jpg.jpg": 0.5625, "images/MarcaPessoal/44-IMG_3282_jpg.jpg": 0.5625, "images/MarcaPessoal/8-IMG_3426_jpg.jpg": 0.5625, "images/MarcaPessoal/Dark Black Simple Professional Photography Studio Presentation (1).png": 0.5625, "images/MarcaPessoal/Dark Black Simple Professional Photography Studio Presentation (2).png": 0.5625, "images/MarcaPessoal/Dark Black Simple Professional Photography Studio Presentation (3).png": 0.5625, "images/MarcaPessoal/Dark Black Simple Professional Photography Studio Presentation.png": 0.5625, "images/MarcaPessoal/IMG_4103_jpg.jpg": 0.5625, "images/MarcaPessoal/Ingrid Lins-1 (1).jpg": 0.5625, "images/MarcaPessoal/Ingrid Lins-1 (2).jpg": 0.5625, "images/MarcaPessoal/Ingrid Lins-1 (3).jpg": 0.5625, "images/MarcaPessoal/Ingrid Lins-1.jpg": 0.5626, "images/MarcaPessoal/Processos Individuais - Lab de FotografiaAna Ladeira (1).png": 0.625, "images/MarcaPessoal/Processos Individuais - Lab de FotografiaAna Ladeira (2).png": 0.6667};
 
-  let currentImage = 0;
-  let counter;
-
-  const renderImage = () => {
-    image.src = sources[currentImage];
-    image.alt = `${media.closest('.design-peca').querySelector('.design-peca-leg span').textContent.trim()} — imagem ${currentImage + 1}`;
-    if (counter) counter.textContent = `${currentImage + 1} / ${sources.length}`;
-  };
-
-  image.addEventListener('error', () => {
-    image.onerror = null;
-    image.src = 'images/hero.png';
-  });
-  image.addEventListener('click', () => openFotoModal(sources, currentImage));
-
-  if (sources.length > 1) {
-    const previous = document.createElement('button');
-    previous.className = 'design-carousel-btn prev';
-    previous.type = 'button';
-    previous.setAttribute('aria-label', 'Imagem anterior');
-    previous.textContent = '‹';
-    const next = previous.cloneNode(true);
-    next.className = 'design-carousel-btn next';
-    next.setAttribute('aria-label', 'Próxima imagem');
-    next.textContent = '›';
-    counter = document.createElement('span');
-    counter.className = 'design-carousel-counter';
-    media.append(previous, next, counter);
-
-    previous.addEventListener('click', () => {
-      currentImage = (currentImage - 1 + sources.length) % sources.length;
-      renderImage();
-    });
-    next.addEventListener('click', () => {
-      currentImage = (currentImage + 1) % sources.length;
-      renderImage();
-    });
-    autoAvancar(media, () => next.click());
+function construirFaixa(container, fontes, rotulo, altura) {
+  const GAP = 12;
+  container.classList.add('faixa');
+  container.style.setProperty('--faixa-h', altura + 'px');
+  const trilho = document.createElement('div');
+  trilho.className = 'faixa-trilho';
+  const larguraConjunto = fontes.reduce((soma, src) => soma + altura * (razoesImagem[src] || 1.333) + GAP, 0);
+  const copias = Math.max(1, Math.ceil((container.clientWidth || window.innerWidth) / larguraConjunto));
+  for (let metade = 0; metade < 2; metade++) {
+    for (let c = 0; c < copias; c++) {
+      fontes.forEach((src, i) => {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'faixa-foto';
+        botao.style.aspectRatio = String(razoesImagem[src] || 1.333);
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${rotulo} — foto ${i + 1} de ${fontes.length}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        botao.append(img);
+        if (metade === 1 || c > 0) {
+          botao.tabIndex = -1;
+          botao.setAttribute('aria-hidden', 'true');
+        } else {
+          botao.setAttribute('aria-label', `Ver foto ${i + 1} de ${fontes.length} em tela cheia`);
+        }
+        botao.addEventListener('click', () => openFotoModal(fontes, i));
+        img.addEventListener('error', () => { img.onerror = null; img.src = 'images/hero.png'; });
+        trilho.append(botao);
+      });
+    }
   }
+  container.replaceChildren(trilho);
+  const velocidade = 55; // pixels por segundo
+  const ajustarDuracao = () => {
+    const metadeLargura = trilho.scrollWidth / 2;
+    if (metadeLargura > 0) trilho.style.setProperty('--faixa-dur', (metadeLargura / velocidade).toFixed(1) + 's');
+  };
+  ajustarDuracao();
+  window.addEventListener('resize', ajustarDuracao);
+}
 
-  renderImage();
+const alturaFaixa = destaque => (window.innerWidth < 700 ? (destaque ? 300 : 230) : (destaque ? 470 : 340));
+
+document.querySelectorAll('#fotografia .foto-item').forEach(item => {
+  const titulo = item.querySelector('h3')?.textContent.trim();
+  const fontes = fotoGalerias[titulo];
+  if (!fontes) return;
+  const midia = item.querySelector('.foto-img, .foto-placeholder');
+  const container = document.createElement('div');
+  container.className = 'foto-faixa';
+  item.append(container);
+  midia?.remove();
+  construirFaixa(container, fontes, titulo, alturaFaixa(item.classList.contains('autoral')));
+});
+
+document.querySelectorAll('#design .design-media').forEach(media => {
+  const fontes = designGalerias[media.dataset.imagesKey] || [];
+  if (!fontes.length) return;
+  const rotulo = media.closest('.design-peca').querySelector('.design-peca-leg span').textContent.trim();
+  construirFaixa(media, fontes, rotulo, alturaFaixa(media.dataset.imagesKey === 'hortifruti'));
 });
 
 /* ── CRIAÇÃO DE CONTEÚDO — 3 vídeos por linha, tocam sozinhos (sem som) quando visíveis ──
