@@ -384,6 +384,7 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
     <li><a href="#projetos">Projetos</a></li>
     <li><a href="#trajetoria">Trajetória</a></li>
     <li><a href="#fotografia">Fotografia</a></li>
@@ -407,6 +408,36 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
     <a href="#projetos" class="hero-cta">Ver projetos ▸</a>
   </div>
 </section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <p class="secao-label" style="color:var(--dourado);">Sobre mim</p>
+  <div class="sobre-grid">
+    <div>
+      <h2 class="sobre-titulo">Comunicação<br>com <em>propósito</em>.</h2>
+      <p class="sobre-meta">Comunicação e Publicidade · ESPM Rio · 2025–2029</p>
+    </div>
+    <div class="sobre-texto">
+      <p>Nasci e cresci na Baixada Fluminense. Construí minha trajetória conciliando comunicação, marketing e produção de conteúdo — sempre com foco em criar conexões reais entre pessoas, marcas e histórias.</p>
+      <p>Atuo como Coordenadora de Marketing no Núcleo Villa Aymoré da ESPM Rio, com foco em e-mail marketing, comunicação institucional e HubSpot. Tenho especial interesse em planejamento estratégico e redação publicitária.</p>
+      <p>Acredito que estratégia e narrativa não são campos separados. A melhor comunicação é aquela que sabe exatamente o que quer dizer — e encontra a forma mais honesta de dizer.</p>
+      <div class="sobre-habilidades">
+        <span class="hab-tag">Planejamento estratégico</span>
+        <span class="hab-tag">Redação publicitária</span>
+        <span class="hab-tag">Storytelling</span>
+        <span class="hab-tag">Conteúdo digital</span>
+        <span class="hab-tag">HubSpot</span>
+        <span class="hab-tag">E-mail marketing</span>
+        <span class="hab-tag">Captação de vídeo</span>
+        <span class="hab-tag">Fotografia</span>
+        <span class="hab-tag">Photoshop · Illustrator</span>
+        <span class="hab-tag">Excel · Power BI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
 
 <!-- PROJETOS ACADÊMICOS -->
 <section id="projetos">
@@ -838,35 +869,6 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
   </div>
 </section>
 
-<!-- SOBRE -->
-<section id="sobre">
-  <p class="secao-label" style="color:var(--dourado);">Sobre mim</p>
-  <div class="sobre-grid">
-    <div>
-      <h2 class="sobre-titulo">Comunicação<br>com <em>propósito</em>.</h2>
-      <p class="sobre-meta">Comunicação e Publicidade · ESPM Rio · 2025–2029</p>
-    </div>
-    <div class="sobre-texto">
-      <p>Nasci e cresci na Baixada Fluminense. Construí minha trajetória conciliando comunicação, marketing e produção de conteúdo — sempre com foco em criar conexões reais entre pessoas, marcas e histórias.</p>
-      <p>Atuo como Coordenadora de Marketing no Núcleo Villa Aymoré da ESPM Rio, com foco em e-mail marketing, comunicação institucional e HubSpot. Tenho especial interesse em planejamento estratégico e redação publicitária.</p>
-      <p>Acredito que estratégia e narrativa não são campos separados. A melhor comunicação é aquela que sabe exatamente o que quer dizer — e encontra a forma mais honesta de dizer.</p>
-      <div class="sobre-habilidades">
-        <span class="hab-tag">Planejamento estratégico</span>
-        <span class="hab-tag">Redação publicitária</span>
-        <span class="hab-tag">Storytelling</span>
-        <span class="hab-tag">Conteúdo digital</span>
-        <span class="hab-tag">HubSpot</span>
-        <span class="hab-tag">E-mail marketing</span>
-        <span class="hab-tag">Captação de vídeo</span>
-        <span class="hab-tag">Fotografia</span>
-        <span class="hab-tag">Photoshop · Illustrator</span>
-        <span class="hab-tag">Excel · Power BI</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
 <section id="contato">
   <p class="secao-label" style="color:var(--dourado);">Contato</p>
   <div class="contato-grid">
@@ -1328,6 +1330,7 @@ document.querySelectorAll('#criacao video').forEach(video => {
    Troca os textos do site sem recarregar. O português fica guardado e volta ao clicar em PT.
    Para ajustar uma frase em inglês, edite o objeto traducaoEN abaixo (chave = texto em português). */
 const traducaoEN = {
+ "Sobre": "About",
  "Projetos": "Projects",
  "Trajetória": "Timeline",
  "Fotografia": "Photography",
