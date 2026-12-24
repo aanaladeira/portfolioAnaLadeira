@@ -371,6 +371,10 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
   .faixa { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .faixa-trilho { animation: none; }
 }
+.sobre-foto { position: relative; margin: 2.2rem 0 0; max-width: 380px; }
+.sobre-foto::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--dourado); opacity: 0.55; z-index: 0; }
+.sobre-foto img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .sobre-foto { max-width: 300px; margin-left: 0; } }
 </style>
 </head>
 <body id="top">
@@ -416,6 +420,7 @@ footer { background: #1e2a1e; padding: 1.4rem 3rem; display: flex; justify-conte
     <div>
       <h2 class="sobre-titulo">Comunicação<br>com <em>propósito</em>.</h2>
       <p class="sobre-meta">Comunicação e Publicidade · ESPM Rio · 2025–2029</p>
+      <figure class="sobre-foto"><img src="images/anaLadeira.jpg" alt="Ana Ladeira" width="1000" height="1249" loading="lazy"></figure>
     </div>
     <div class="sobre-texto">
       <p>Nasci e cresci na Baixada Fluminense. Construí minha trajetória conciliando comunicação, marketing e produção de conteúdo — sempre com foco em criar conexões reais entre pessoas, marcas e histórias.</p>
